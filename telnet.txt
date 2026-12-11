@@ -1,0 +1,32 @@
+1. Install the Telnet Server and Client
+
+sudo apt-get update
+sudo apt-get install telnetd openbsd-inetd telnet
+
+2. Start the Telnet Service
+
+sudo service openbsd-inetd restart
+
+3. Find the IP Address
+
+hostname -I
+
+4. Connect Using Telnet
+
+telnet 127.0.0.1
+
+5. Run Basic Operations & Control Functions
+
+Interrupt Process: Press Ctrl + C while a command (like ping 127.0.0.1) is running to stop it.
+
+Open Telnet Command Mode: Press Ctrl + ] (the escape character ^]) to drop into the telnet> prompt.
+
+Are You There (AYT): At the telnet> prompt, type send ayt and press Enter to confirm the connection is alive.
+
+Abort Output (AO): At the telnet> prompt, type send ao to suppress remote output.
+
+Erase Character / Line: Press Backspace (EC) or Ctrl + U (EL) while typing a command.
+
+6. Disconnect and Exit
+
+exit

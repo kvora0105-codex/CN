@@ -1,0 +1,40 @@
+1. Install the FTP Server and Client
+
+sudo apt-get update
+sudo apt-get install vsftpd ftp
+
+2. Configure /etc/vsftpd.conf
+
+sudo nano /etc/vsftpd.conf
+
+Find and update these two lines (remove the # at the start of a line if it is commented out):
+
+anonymous_enable=NO
+write_enable=YES
+
+Save and exit (Ctrl + O, press Enter, then Ctrl + X), and restart the FTP service to apply the changes:
+
+sudo service vsftpd restart
+
+3. Create a Sample File for Testing
+
+echo "FTP test file" > hello.txt
+
+4. Connect to the FTP Server
+
+ftp
+
+Testing on the same machine: open 127.0.0.1
+
+Connecting to another machine: open <ip-address> (replace <ip-address> with the remote machine's IP, which you can find using hostname -I)
+
+Enter your Ubuntu username and password when prompted.
+
+5. Run the FTP Operations
+
+Create a directory: mkdir hello
+Upload a file to the remote machine: put hello.txt
+Download a file from the remote machine: get hello.txt
+Delete the file on the remote machine: delete hello.txt
+Remove the directory: rmdir hello
+Disconnect and exit: disconnect bye
