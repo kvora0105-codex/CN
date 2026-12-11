@@ -1,0 +1,29 @@
+WIRESHARK DISPLAY FILTERS
+
+Goal                          Filter                                    What to observe
+----------------------------  ----------------------------------------  ------------------------------------------
+Only TCP                      tcp                                       Segments with seq/ack, ports, flags
+Only UDP                      udp                                       Short datagrams; MDNS, DNS, NBNS
+Ethernet level (everything)   eth                                       Source/destination MAC, shows ARP broadcast frames
+ARP                           arp                                       Broadcast "Who has 192.168.3.x? Tell 192.168.3.10"
+DNS                           dns                                       Query/response pairs, A and AAAA records, transaction ID
+Ping traffic                  icmp                                      Type 8 request / Type 0 reply, id, seq, TTL
+One host                      ip.addr == 192.168.3.43                   Only packets to or from that IP
+Source only                   ip.src == 192.168.3.115                   Packets sent by that IP
+Destination only              ip.dst == 142.251.150.119                 Packets sent to that IP
+Web traffic                   tcp.port == 80                            HTTP traffic on port 80
+                              http                                      HTTP is readable
+                              tls                                       HTTPS (TLS) payload is encrypted
+Handshake only                tcp.flags.syn == 1                        SYN and SYN-ACK packets
+Pure SYN (connection starts)  tcp.flags.syn == 1 && tcp.flags.ack == 0  Connection starts only
+Resets                        tcp.flags.reset == 1                      Connection problems
+Retransmissions               tcp.analysis.retransmission               Connection problems
+MAC filter                    eth.addr == 6c:3c:8c:41:1a:c4             Packets to or from that MAC address
+Combine                       ip.addr == 192.168.3.43 && icmp           Use || for OR, ! for NOT (example: !arp)
+Search text                   frame contains "google"                   Finds the string anywhere in a packet
+
+tcp.port == 443
+udp.port == 443
+ip addr == 192.168.3.10
+Go to capture > capture > go to edit > go to edit > preferences > capture > check the option
+“Capture packet in promiscuous mode
